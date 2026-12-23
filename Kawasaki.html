@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawasaki - Let the Good Times Roll</title>
+
+<style>
+:root {
+  --main-color: #65A30D;
+  --background-color: #F3F4F6;
+  --accent-color: #000000;
+  --text-color: #1F2937;
+  --corner: 12px;
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+header {
+  background: black;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #65A30D;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: white;
+}
+
+nav a:hover {
+  color: #84CC16;
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time),
+              transform var(--fade-time);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero {
+  background: linear-gradient(135deg, #000000, #365314);
+  color: white;
+  padding: 110px 20px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: #84CC16;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  background: #65A30D;
+  color: white;
+  padding: 12px 25px;
+  border-radius: var(--corner);
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  background: black;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.about-box {
+  background: white;
+  padding: 25px;
+  border-radius: var(--corner);
+}
+
+.bikes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: var(--corner);
+  transition: transform var(--hover-time);
+  box-shadow: 0 4px 10px #00000015;
+}
+
+.card:hover {
+  transform: translateY(var(--hover-lift));
+}
+
+.card h3 {
+  color: #65A30D;
+}
+
+.card p {
+  line-height: 1.6;
+}
+
+.card .btn {
+  margin-top: 10px;
+}
+
+.highlight {
+  background: black;
+  color: white;
+}
+
+footer {
+  background: black;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+footer span {
+  color: #84CC16;
+}
+
+@media(max-width: 768px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    margin-top: 15px;
+  }
+
+  .bikes {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KAWASAKI</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#bikes">Bikes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero visible" id="home">
+  <h1>WELCOME TO KAWASAKI</h1>
+  <p>Experience Power. Experience Performance.</p>
+  <a href="#bikes" class="btn">Explore Bikes</a>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>ABOUT KAWASAKI</h2>
+
+    <div class="about-box">
+      <p>
+        Kawasaki is a famous Japanese motorcycle brand
+        known for its engineering, innovation and
+        performance motorcycles.
+      </p>
+
+      <p>
+        Discover the world of Kawasaki and explore
+        its exciting motorcycle range.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="bikes">
+  <div class="container">
+    <h2>OUR POPULAR BIKES</h2>
+
+    <div class="bikes">
+
+      <div class="card">
+        <h3>Ninja ZX-10R</h3>
+        <p>Superbike styling with advanced engineering
+        and performance-focused technology.</p>
+        <a href="#contact" class="btn">Learn More</a>
+      </div>
+
+      <div class="card">
+        <h3>Ninja 650</h3>
+        <p>Sporty design, comfortable riding position
+        and everyday versatility.</p>
+        <a href="#contact" class="btn">Learn More</a>
+      </div>
+
+      <div class="card">
+        <h3>Z900</h3>
+        <p>Bold streetfighter styling with modern
+        technology and distinctive character.</p>
+        <a href="#contact" class="btn">Learn More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="highlight">
+  <h2>THE KAWASAKI EXPERIENCE</h2>
+  <p>Innovation. Technology. Passion.</p>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>CONTACT US</h2>
+    <p>Explore Kawasaki motorcycles and discover more.</p>
+    <a href="https://www.kawasaki-india.com/"
+       class="btn" target="_blank">
+       Official Website
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2027 <span>KAWASAKI</span> Website Design</p>
+  <p>Ride responsibly. Always wear proper safety gear.</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+});
+
+sections.forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
